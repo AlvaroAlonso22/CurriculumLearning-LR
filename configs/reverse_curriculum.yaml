@@ -1,0 +1,47 @@
+# Experimento principal (opción A): reverse curriculum sobre un mismo mapa.
+# Los tres niveles comparten mapa, así que la tabla Q (encoder "position") se transfiere tal cual;
+# solo cambia lo lejos de la meta que empieza el agente.
+#   python experiments/run_experiment.py configs/reverse_curriculum.yaml --jobs 8
+name: reverse_curriculum
+description: Mapa 10x10 (20 % agujeros, slip 0.1); salida a distancia 3-4, 8-10 y 18 (objetivo).
+
+seeds: 10
+budget_steps: 200000
+eval_every: 2000
+threshold: 0.8            # time-to-threshold: 80 % ...
+threshold_relative: true  # ... del éxito óptimo del objetivo
+eval_tasks: all           # evaluar todos los niveles (para estudiar olvido)
+
+task_defaults:
+  slip: 0.1
+  max_steps: 150
+
+tasks:
+  - name: dificil
+    generate: {size: 10, hole_density: 0.2, seed: 0, min_distance: 18}
+  - name: medio
+    from: dificil
+    start_distance: [8, 10]
+  - name: facil
+    from: dificil
+    start_distance: [3, 4]
+
+target: dificil
+
+encoder: {type: position}
+
+agent:
+  type: q_learning
+  alpha: 0.1
+  gamma: 0.99
+  init_q: 0.0
+  epsilon: {kind: exponential, start: 1.0, end: 0.05, steps: 150000}
+
+strategies:
+  - {name: Directo, type: direct}
+  - {name: Estático, type: static, order: [facil, medio, dificil], episodes_per_task: 300}
+  - {name: Adaptativo, type: adaptive, order: [facil, medio, dificil], threshold: 0.8, window: 50}
+  - {name: Teacher-Student, type: teacher_student, block: 10, window: 10, epsilon: 0.1}
+  - {name: Anti-curriculum, type: anti, order: [facil, medio, dificil], episodes_per_task: 300}
+  - {name: Aleatorio, type: random}
+  - {name: Progresión, type: progression, order: [facil, medio, dificil], function: linear, horizon: 0.5}

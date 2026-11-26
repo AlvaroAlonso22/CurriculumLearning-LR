@@ -1,0 +1,48 @@
+# Ejemplo de currículo con mapas de DISTINTO tamaño (comentario del profesor sobre la
+# representación escalable). Con el índice de casilla no se puede transferir entre tamaños;
+# aquí el agente ve el desplazamiento a la meta (goal_relative), que significa lo mismo en un
+# 5x5 que en un 11x11. Prueba previa (3 semillas, 300k pasos): directo 0 % de éxito final,
+# estático 100 %. Con local_view recortado (goal_clip: 3) solo 1 de 3 semillas aprende: el
+# aliasing entre mapas rompe la propiedad de Markov. Merece la pena compararlos.
+#   python experiments/run_experiment.py configs/size_transfer.yaml --jobs 8
+name: size_transfer
+description: Mapas 5x5 -> 8x8 -> 11x11 generados, encoder goal_relative.
+
+seeds: 10
+budget_steps: 300000
+eval_every: 3000
+threshold: 0.8
+threshold_relative: true
+eval_tasks: all
+
+task_defaults:
+  slip: 0.0
+
+tasks:
+  - name: grande
+    generate: {size: 11, hole_density: 0.15, seed: 2, min_distance: 20}
+    max_steps: 250
+  - name: mediano
+    generate: {size: 8, hole_density: 0.15, seed: 2, min_distance: 14}
+    max_steps: 130
+  - name: pequeno
+    generate: {size: 5, hole_density: 0.15, seed: 2, min_distance: 8}
+    max_steps: 50
+
+target: grande
+
+encoder: {type: goal_relative}
+# encoder: {type: local_view, radius: 1, goal: offset, goal_clip: 3}
+
+agent:
+  type: q_learning
+  alpha: 0.1
+  gamma: 0.99
+  epsilon: {kind: exponential, start: 1.0, end: 0.05, steps: 200000}
+
+strategies:
+  - {name: Directo, type: direct}
+  - {name: Estático, type: static, order: [pequeno, mediano, grande], episodes_per_task: 2000}
+  - {name: Adaptativo, type: adaptive, order: [pequeno, mediano, grande], threshold: 0.8, window: 50}
+  - {name: Teacher-Student, type: teacher_student, block: 10}
+  - {name: Aleatorio, type: random}

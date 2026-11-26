@@ -1,0 +1,28 @@
+# Prueba rápida (segundos) para comprobar que todo funciona de punta a punta.
+#   python experiments/run_experiment.py configs/smoke.yaml
+name: smoke
+seeds: 2
+budget_steps: 20000
+eval_every: 1000
+threshold: 0.8
+task_defaults: {slip: 0.0, max_steps: 60}
+tasks:
+  - name: dificil
+    generate: {size: 6, hole_density: 0.15, seed: 1, min_distance: 10}
+  - name: facil
+    from: dificil
+    start_distance: [2, 3]
+target: dificil
+encoder: position
+agent:
+  type: q_learning
+  alpha: 0.2
+  gamma: 0.95
+  epsilon: {kind: linear, start: 1.0, end: 0.05, steps: 15000}
+strategies:
+  - {name: Directo, type: direct}
+  - {name: Estático, type: static, order: [facil, dificil], episodes_per_task: 100}
+  - {name: Sin transferencia, type: static, order: [facil, dificil], episodes_per_task: 100,
+     agent: {reset_q_on_switch: true}}
+  - {name: SARSA estático, type: static, order: [facil, dificil], episodes_per_task: 100,
+     agent: {type: sarsa}}
