@@ -1,10 +1,4 @@
-# Versiones fijadas (las del entorno en el que se desarrolló la base del proyecto).
-numpy==2.4.6
-scipy==1.18.1
-pandas==2.3.3
-matplotlib==3.11.2
 gymnasium==1.4.0
-PyYAML==6.0.3
-pytest==9.2.0
-# Para la extensión con DQN (opcional):
-# torch==2.13.0
+numpy
+matplotlib
+jupyter
