@@ -1,126 +1,79 @@
-# ¿Hace falta pasarse el tutorial? Curriculum learning en laberintos
+# ¿Hace falta pasarse el tutorial?
 
-Proyecto final de Aprendizaje por Refuerzo (Máster en IA Aplicada, UC3M, 2026-27).
+Proyecto de Aprendizaje por Refuerzo (Máster en IA Aplicada, UC3M, curso 2026/27), de Susana Suárez Mendoza, Álvaro Alonso Haya y Gabriel Gómez García.
 
-**Pregunta:** ¿cuándo y cuánto ayuda un curriculum (fácil → difícil) frente a entrenar
-directamente en el laberinto difícil, **contando los pasos de los niveles intermedios**?
+Entrenamos un agente de Q-learning con tabla en mapas de Frozen Lake cada vez más difíciles y miramos si compensa frente a entrenarlo solo en el difícil, contando también los pasos que gasta en los fáciles.
 
-## Puesta en marcha
+Qué queremos saber, quién hace qué y las fechas están en `PLAN.md`.
 
-```bash
-conda env create -f environment.yml      # o: pip install -r requirements.txt && pip install -e .
-conda activate curriculum-rl
-python -m pytest -q                      # 30 tests, ~3 s
-python experiments/run_experiment.py configs/smoke.yaml          # prueba de punta a punta, segundos
-```
+## Cómo está
 
-## Flujo de trabajo
+El código común está hecho y probado. Los experimentos no están lanzados, así que `resultados/` y `figuras/` están vacías y casi todos los números de `config.py` son provisionales.
 
-```bash
-# 1. Diseñar niveles: ver mapas y dificultad sin entrenar
-python experiments/inspect_tasks.py configs/reverse_curriculum.yaml
+## Instalar y abrir
 
-# 2. Ejecutar estrategias × semillas (en paralelo) → results/<name>/*.csv
-python experiments/run_experiment.py configs/reverse_curriculum.yaml --jobs 8
-
-# 3. Figuras → results/<name>/figures/
-#    (con --typst se copian también a memoria_typst/figuras/, si tienes la memoria en local)
-python experiments/make_figures.py reverse_curriculum
-
-# Estudio de la fórmula de dificultad
-python experiments/difficulty_study.py --n 600
-```
-
-Un experimento nuevo = un YAML nuevo en `configs/` (niveles, objetivo, encoder, agente,
-estrategias). No hace falta tocar código para cambiar niveles, hiperparámetros o estrategias.
-
-## Estructura
+Lo hemos probado con Python 3.14.
 
 ```
-curriculum_rl/
-  envs/layout.py       mapas (S F H G y paredes W), distancias BFS a la meta
-  envs/dynamics.py     modelo de transición y cálculos EXACTOS (éxito de una política,
-                       del paseo aleatorio y del óptimo) por cadena de Markov
-  envs/maze_lake.py    entorno Gymnasium: slip continuo, varias salidas, max_steps
-  envs/generator.py    mapas aleatorios resolubles (tamaño, agujeros, distancia)
-  envs/encoders.py     representaciones del estado: position, goal_relative,
-                       local_view (tabulares) y egocentric (vector, para DQN)
-  tasks.py             niveles desde YAML (map / generate / from + start_distance)
-  difficulty.py        dificultad de exploración y ajuste de la fórmula
-  agents/              Q-learning y SARSA tabulares (interfaz común para DQN)
-  curricula/           direct, static, anti, adaptive, teacher_student, random, progression
-  evaluation.py        evaluación voraz exacta (y Monte Carlo para validar)
-  training.py          bucle con presupuesto de pasos y evaluación periódica
-  metrics.py           jumpstart, time-to-threshold, asintótico, AUC; débil y fuerte; IC 95 %
-  experiment.py        estrategias × semillas en paralelo, guarda CSV
-  plotting.py          figuras
-configs/               experimentos (YAML)
-experiments/           scripts de línea de comandos
-tests/                 python -m pytest -q
-results/               salidas (no se versionan; se regeneran)
+pip install -r requirements.txt
+jupyter lab
 ```
 
-## Decisiones de diseño (y respuesta a los comentarios del profesor)
+Los cuadernos están en `cuadernos/` y se ejecutan desde ahí, porque importan los `.py` de la carpeta de arriba. Los entrenamientos van en paralelo y usan todos los núcleos del ordenador menos dos.
 
-**Representación escalable del estado.** El entorno devuelve siempre el índice de casilla y
-un *encoder* decide qué ve el agente. `position` sirve cuando los niveles comparten mapa (el
-*reverse curriculum*: misma tabla Q, salida cada vez más lejos). Para transferir entre mapas de
-distinto tamaño están `goal_relative` (desplazamiento a la meta) y `local_view` (vecindario +
-dirección a la meta), que significan lo mismo en un 5×5 que en un 12×12, a costa de poder ser
-no markovianos (*aliasing*). `egocentric` es la versión vectorial de dimensión fija para DQN.
-Ver `configs/size_transfer.yaml`: en una prueba con 3 semillas, `goal_relative` transfiere
-bien de 5×5 a 11×11 (directo 0 % de éxito, estático 100 %), mientras que `local_view` recortado
-solo aprende en 1 de 3 semillas.
+## Los cuadernos
 
-**Fórmula de dificultad.** Con recompensa dispersa, Q-learning con la tabla a cero es un paseo
-aleatorio hasta que ve la primera recompensa. Por tanto el número esperado de episodios hasta
-el primer éxito es `1 / p_rand`, con `p_rand` la probabilidad de que la política uniforme
-llegue a la meta dentro de `max_steps`. Definimos
+| Cuaderno | Qué hace | Cómo está |
+| --- | --- | --- |
+| `E0_previo` | Comprueba el entorno y saca la fórmula de dificultad | montado, sin lanzar |
+| `E1_ajuste` | Elige el alfa y el epsilon sin curriculum | montado, sin lanzar |
+| `E2_representaciones` | Compara las cuatro formas de ver el estado | montado, sin lanzar |
+| `E3_principal` | Las tres estrategias de curriculum y los cinco controles | por montar |
+| `E4_barrido` | Sin curriculum contra curriculum estático con jefes finales cada vez más difíciles | por montar |
+| `E5_sensibilidad` | Mueve los ajustes de uno en uno | por montar |
+| `E6_orden` | Los agujeros antes que el resbalón y al revés | por montar |
 
-    D_exp = log10(1 / p_rand)      (órdenes de magnitud de episodios al azar)
+El orden es E0, E1 y E2, y con lo que sale de cada uno se rellena `config.py`. E3, E4, E5 y E6 usan esos valores, y da igual en qué orden se lancen. No hay que lanzarlos antes de que `config.py` esté relleno, porque los resultados no valdrían.
 
-y la calculamos **exactamente** (sin simular). Integra todos los mandos (tamaño, agujeros,
-distancia, slip, horizonte). Se acompaña de `p_optimal`, el éxito de la política óptima: el
-techo del nivel. `difficulty_study.py` ajusta además una fórmula lineal legible sobre los
-mandos (R² ≈ 0.85 en un primer estudio con 400 mapas):
+En E0, E1 y E2, donde pone "Falta contar" va lo que salga. Si sus csv ya están en `resultados/`, el cuaderno los carga y no vuelve a entrenar. Para repetirlo hay que borrarlos, por ejemplo si cambia algo de `config.py`.
 
-    D_exp ≈ -1.45 - 0.60·lado + 13.0·densidad_agujeros + 0.09·slip + 0.52·distancia_salida
+E3, E4, E5 y E6 tienen los imports y una celda con lo que hay que mirar, que se borra cuando el cuaderno esté hecho. Para ver cómo se lanza algo, se guarda y se dibuja, sirve de ejemplo E2.
 
-**Evaluación exacta.** Como el MDP es conocido, la probabilidad de éxito de la política voraz se
-calcula exactamente con la cadena de Markov que induce. Las curvas no tienen ruido de
-evaluación y evaluar no gasta pasos de interacción. Se evalúan todos los niveles, lo que
-permite estudiar el olvido.
+## Palabras que salen todo el rato
 
-**Transferencia débil y fuerte.** Se registran `total_steps` (todos los niveles; eje de la
-transferencia fuerte, la comparación justa) y `target_steps` (solo el objetivo; eje de la
-débil). Todas las estrategias tienen el mismo presupuesto. Las semillas son comunes entre
-estrategias, así que las comparaciones son pareadas.
+- **Jefe final**: el mapa difícil, el último nivel. Es donde se mide siempre.
+- **Mandos**: lo que se elige de un mapa, que es el lado, los agujeros (en proporción de casillas), la distancia de la salida a la meta y el `success_rate` (la probabilidad de ir a donde quiere, con 1 no resbala).
+- **Forma de entrenar**: cómo se reparten los pasos entre los niveles. Hay ocho, las de abajo.
+- **Máximo posible**: lo que ganaría la mejor política en ese mapa. Con resbalón no llega a 1.
+- **Umbral**: el 80 % del máximo. Al llegar ahí decimos que lo ha aprendido.
+- **Eje fuerte y eje débil**: en el fuerte se cuentan todos los pasos y en el débil solo los jugados en el jefe final.
+- **`D_exp`**: el logaritmo de cuántas partidas al azar hacen falta para pisar la meta una vez.
 
-**Umbral relativo.** Con resbalamiento, ni el óptimo llega siempre (p. ej. 0.78). Por defecto
-`threshold: 0.8` significa el 80 % del éxito óptimo (`threshold_relative: true`).
+## Las ocho formas de entrenar
 
-## Primer resultado (configs/reverse_curriculum.yaml, 10 semillas, 200k pasos)
+Todas tienen los mismos pasos. En el código se llaman así (`FORMAS`, en `estrategias.py`):
 
-| Estrategia | AUC fuerte | Éxito final | Pasos hasta umbral (fuerte) |
-|---|---|---|---|
-| Directo | 0.00 | 0.00 | no lo alcanza |
-| Estático | 0.53 | 0.61 | 13.6k |
-| Adaptativo | 0.41 | 0.60 | 61k |
-| Teacher-Student | 0.38 | 0.63 | 75k |
-| Anti-curriculum | 0.00 | 0.00 | no lo alcanza |
-| Aleatorio | 0.54 | 0.62 | 19k |
-| Progresión | 0.39 | 0.62 | 70k |
+| En el código | Qué hace |
+| --- | --- |
+| `sin_curriculum` | todo en el jefe final, es contra lo que comparamos |
+| `sin_curriculum_optimista` | igual, pero la tabla empieza con valores altos |
+| `estatico` | las mismas partidas en cada nivel y lo que quede en el jefe final |
+| `adaptativo` | sube de nivel cuando ya lo hace bien, mirándolo sin explorar |
+| `teacher_student` | elige el nivel en el que más rápido mejora o empeora |
+| `estatico_sin_transferencia` | el estático borrando la tabla en cada cambio de nivel |
+| `estatico_inverso` | del jefe final al fácil y vuelta al jefe final |
+| `al_azar` | cada partida en un nivel cualquiera |
 
-En este nivel (D_exp ≈ 5, unos 10⁵ episodios al azar) el directo no encuentra nunca la meta. Es
-un punto de partida, no la conclusión: faltan los barridos de dificultad (H4) y la
-sensibilidad a los hiperparámetros.
+## Los .py
 
-## Para añadir cosas
+- `config.py`: todos los valores (presupuesto, semillas, niveles, ajustes del agente). Los números no se ponen a mano en los cuadernos.
+- `mapas.py`: genera los mapas, saca los niveles que llevan a un jefe final y calcula la dificultad con la fórmula.
+- `entorno.py`: el FrozenLake de Gymnasium, su modelo y lo que se calcula con él sin jugar (probabilidad exacta de ganar, máximo posible y `D_exp`).
+- `representaciones.py`: las cuatro formas de pasar de una casilla a una fila de la tabla Q.
+- `agente.py`: Q-learning.
+- `estrategias.py`: en qué nivel se juega cada partida.
+- `entrenar.py`: `entrenar` hace un entrenamiento y `lanzar` hace una lista de ellos en paralelo.
+- `metricas.py`: las cuatro métricas, los intervalos del 95 %, y guardar y leer los csv.
+- `graficas.py`: el estilo de las figuras, con un color para cada forma de entrenar.
 
-- **Estrategia nueva:** subclase de `Curriculum` en `curricula/strategies.py` (métodos
-  `select` y `update`) y añadirla a `CURRICULA`.
-- **Agente nuevo (DQN):** implementar la interfaz `Agent` de `agents/base.py` (`act`,
-  `observe`, `greedy_probs`) y usar `encoder: {type: egocentric}`. El bucle, la evaluación
-  exacta y las métricas sirven tal cual.
-- **Policy reuse (Fernández et al., 2010):** un agente que envuelva a otro y, con
-  probabilidad ψ, siga la política del nivel anterior. Usa `on_task_switch` para guardarla.
+Los resultados se guardan en `resultados/` y las figuras en `figuras/`, en pdf para la memoria y en png para las diapositivas. Los dos van a git.

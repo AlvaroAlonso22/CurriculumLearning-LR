@@ -1,0 +1,77 @@
+# Plan
+
+Vamos a ver si compensa entrenar al agente primero en mapas fáciles de Frozen Lake antes de meterlo en el difícil. La gracia está en contar también los pasos que gasta en los fáciles, porque si aprende el difícil antes pero se ha pasado medio entrenamiento en los fáciles, igual no ha ganado nada. El profe ya nos dijo en el correo que a veces el curriculum solo hace el entrenamiento más pesado, y que si nos sale eso también vale.
+
+## Lo que queremos saber
+
+Lo principal es si el curriculum aprende el jefe final con menos pasos en total que entrenar directamente en él desde el principio. Para nosotros "aprender" es llegar a ganar el 80 % de lo máximo que se puede ganar en ese mapa, porque con resbalón ni el agente perfecto gana siempre.
+
+Además queremos ver tres cosas más. La primera, si compensa más cuanto más difícil es el jefe final, y a partir de qué dificultad empieza a compensar, porque en un mapa pequeño sin agujeros seguramente el agente sin curriculum aprende rápido y los niveles fáciles son pasos tirados. La segunda, de dónde sale la ganancia: si es porque el agente se lleva su tabla Q de un nivel a otro o porque va de fácil a difícil. Esto lo vemos borrando la tabla en cada cambio de nivel y poniendo los niveles en orden inverso, y si con eso sigue ganando igual es que la ganancia viene de otra cosa. La tercera, si sale igual con otros hiperparámetros, porque el profe insistió en clase en que la comparación sea justa.
+
+Aparte miramos si subir de nivel cuando el agente ya lo hace bien va mejor que subir cada cierto número de partidas, pero ahí no apostamos por nada.
+
+## Cómo está montado
+
+Usamos el FrozenLake de Gymnasium con mapas que generamos nosotros a partir de los cuatro mandos que pidió el profe: el tamaño, cuánto resbala, el porcentaje de agujeros y la distancia de la salida a la meta. La meta va siempre abajo a la derecha. El resbalón se cambia con el `success_rate` de Gymnasium, que es la probabilidad de ir a donde quieres (con 1 no resbala nada y con 1/3 es el resbaladizo de toda la vida).
+
+Los niveles van metiendo una cosa cada vez, como dijo el profe en clase. Primero un mapa pequeño sin agujeros ni resbalón, luego uno grande, luego grande con agujeros y al final grande con agujeros y resbalón, que es el jefe final. Los agujeros van antes que el resbalón porque un mapa que resbala pero no tiene agujeros casi no enseña nada, no se puede perder, solo tardar mas. Igualmente probamos los dos órdenes.
+
+El profe pidió dos cosas en el correo. La primera es una representación del estado que sirva para mapas de distinto tamaño, porque con el número de casilla la casilla 5 de un 4x4 no tiene nada que ver con la 5 de un 8x8 y la tabla no se puede pasar de un mapa a otro. Probamos cuatro formas de verlo (el número de casilla, cuánto falta hasta la meta, lo mismo más lo que hay en las 4 casillas de al lado, y solo lo de alrededor) y nos quedamos con la que mejor pasa de mapas pequeños a grandes. La segunda es una fórmula de dificultad con los cuatro mandos. Para sacarla entrenamos al agente sin curriculum en muchos mapas, miramos cuánto tarda en cada uno y ajustamos una fórmula que lo prediga, y luego la comprobamos con mapas nuevos.
+
+El agente es Q-learning con tabla, y explora con un epsilon fijo todo el rato. Si el epsilon fuera bajando con los pasos, el curriculum llegaría al jefe final explorando ya muy poco y el agente sin curriculum no, y la comparación dependería de eso. El alfa y el epsilon los elegimos para que el agente sin curriculum vaya lo mejor posible, y usamos esos mismos en todo. Así, si alguien sale con ventaja, es el agente sin curriculum.
+
+Probamos tres curricula y cinco controles, todos con el mismo número de pasos:
+
+- estático, que cambia de nivel cada cierto número de partidas;
+- adaptativo, que cambia cuando el agente ya lo hace bien (mirándolo sin explorar);
+- Teacher-Student, que va eligiendo el nivel en el que el agente está mejorando más deprisa;
+- sin curriculum, todo en el jefe final, que es contra lo que comparamos;
+- sin curriculum y optimista, o sea, con la tabla empezando con valores altos, para que explore todo y encuentre antes la meta;
+- estático sin transferencia, borrando la tabla en cada cambio de nivel;
+- estático en orden inverso, del jefe final al nivel fácil y vuelta al jefe final hasta acabar;
+- niveles al azar, uno distinto en cada partida.
+
+Para medir, cada pocos pasos calculamos con el modelo del entorno la probabilidad exacta de que el agente gane el jefe final sin explorar. Así no hay ruido y medir no gasta pasos. De ahí salen las cuatro métricas del survey: lo bien que lo hace nada más llegar al jefe final (jumpstart), cuántos pasos tarda en llegar al 80 %, cómo acaba y el área bajo la curva. Cada una la damos contando todos los pasos y contando solo los del jefe final. Cada cosa se repite con 30 semillas, cada una con mapas distintos, y solo decimos que una forma de entrenar gana a otra si sus intervalos del 95 % no se tocan.
+
+## Experimentos
+
+Cada uno tiene su notebook. E0, E1 y E2 están montados enteros, y en E3, E4, E5 y E6 solo está qué hay que mirar y con qué valores de `config.py`, lo demás lo montáis vosotros.
+
+- E0. Comprobar que el entorno hace lo que creemos y sacar la fórmula de dificultad (Gabriel)
+- E1. Elegir el alfa y el epsilon sin curriculum (Gabriel)
+- E2. Probar las cuatro representaciones y quedarnos con una (Gabriel)
+- E3. Los tres curricula y los cinco controles en un jefe final difícil. Es el experimento principal
+- E4. Sin curriculum contra curriculum estático con jefes finales cada vez más difíciles, para ver a partir de dónde compensa
+- E5. Mover los hiperparámetros de uno en uno y ver si el curriculum sigue ganando
+- E6. Meter los agujeros antes que el resbalón y al revés
+
+## Quién hace qué
+
+Yo he dejado la memoria montada en la plantilla nueva de Typst, con cada apartado marcado con lo que lleva, y he hecho la base, o sea el repo limpio, todo el código común y los notebooks de E0 a E2 montados. Ahora me toca lanzar E0, E1 y E2, y con lo que salga dejo los valores en `config.py` (los tamaños de cada nivel, el presupuesto de pasos, el alfa, el epsilon, la representación elegida y los jefes finales de E4). Luego Susana y Álvaro os repartís E3, E4, E5 y E6 como queráis, pero no los lancéis hasta que esté relleno. Cada uno hace sus figuras, escribe su parte de la memoria y la cuenta en la presentación.
+
+## La memoria
+
+Lo de Susana se queda como está (intro, fundamentos y trabajo relacionado). Detrás van las preguntas e hipótesis, la metodología, los resultados con un apartado por experimento, la discusión y las conclusiones. Salen unas 9 páginas más las referencias, y la mayor parte del espacio es para los resultados, que llevan casi todas las figuras. Cada uno escribe lo de sus experimentos, y el resumen, las hipótesis, la discusión y las conclusiones los hacemos entre los tres. La bibliografía ya está cerrada, asi que no hace falta buscar más artículos.
+
+## Normas del repo
+
+- Todo en `main`, sin ramas
+- Las funciones van en los `.py` y los notebooks las importan, no se copian
+- Los números salen de `config.py`, no se ponen a mano en un notebook
+- Los resultados se guardan en `resultados/` y las figuras en `figuras/`
+- Todo en castellano
+
+## Fechas
+
+El 16 de diciembre a las 19:30 presentamos, y para entonces tiene que estar todo hecho: experimentos, resultados y figuras. La memoria se entrega el 10 de enero a las 23:59, y entre una fecha y otra solo queda escribirla y repasarla.
+
+## Para ir tachando
+
+- [x] Memoria en la plantilla nueva de Typst y `refs.bib` limpio (Gabriel)
+- [x] Repo limpio, código común y notebooks de E0 a E2 montados (Gabriel)
+- [ ] E0, E1 y E2, y `config.py` con los valores (Gabriel)
+- [ ] E3, E4, E5 y E6 con sus figuras (Susana y Álvaro)
+- [ ] Cada uno, sus apartados de la memoria
+- [ ] Resumen, hipótesis, discusión y conclusiones (los tres)
+- [ ] Diapositivas y ensayo (los tres)
+- [ ] Repasar la memoria entera y entregarla (los tres)
