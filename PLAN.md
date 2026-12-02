@@ -12,11 +12,11 @@ Aparte miramos si subir de nivel cuando el agente ya lo hace bien va mejor que s
 
 ## Cómo está montado
 
-Usamos el FrozenLake de Gymnasium con mapas que generamos nosotros a partir de los cuatro mandos que pidió el profe: el tamaño, cuánto resbala, el porcentaje de agujeros y la distancia de la salida a la meta. La meta va siempre abajo a la derecha. El resbalón se cambia con el `success_rate` de Gymnasium, que es la probabilidad de ir a donde quieres (con 1 no resbala nada y con 1/3 es el resbaladizo de toda la vida).
+Usamos el FrozenLake de Gymnasium con mapas que generamos nosotros a partir de las cuatro cosas que pidió el profe: el tamaño, cuánto resbala, el porcentaje de agujeros y la distancia de la salida a la meta. La meta va siempre abajo a la derecha. El resbalón se cambia con el `success_rate` de Gymnasium, que es la probabilidad de ir a donde quieres (con 1 no resbala nada y con 1/3 es el resbaladizo de toda la vida).
 
 Los niveles van metiendo una cosa cada vez, como dijo el profe en clase. Primero un mapa pequeño sin agujeros ni resbalón, luego uno grande, luego grande con agujeros y al final grande con agujeros y resbalón, que es el jefe final. Los agujeros van antes que el resbalón porque un mapa que resbala pero no tiene agujeros casi no enseña nada, no se puede perder, solo tardar mas. Igualmente probamos los dos órdenes.
 
-El profe pidió dos cosas en el correo. La primera es una representación del estado que sirva para mapas de distinto tamaño, porque con el número de casilla la casilla 5 de un 4x4 no tiene nada que ver con la 5 de un 8x8 y la tabla no se puede pasar de un mapa a otro. Probamos cuatro formas de verlo (el número de casilla, cuánto falta hasta la meta, lo mismo más lo que hay en las 4 casillas de al lado, y solo lo de alrededor) y nos quedamos con la que mejor pasa de mapas pequeños a grandes. La segunda es una fórmula de dificultad con los cuatro mandos. Para sacarla entrenamos al agente sin curriculum en muchos mapas, miramos cuánto tarda en cada uno y ajustamos una fórmula que lo prediga, y luego la comprobamos con mapas nuevos.
+El profe pidió dos cosas en el correo. La primera es una representación del estado que sirva para mapas de distinto tamaño, porque con el número de casilla la casilla 5 de un 4x4 no tiene nada que ver con la 5 de un 8x8 y la tabla no se puede pasar de un mapa a otro. Probamos cuatro formas de verlo (el número de casilla, cuánto falta hasta la meta, lo mismo más lo que hay en las 4 casillas de al lado, y solo lo de alrededor) y nos quedamos con la que mejor pasa de mapas pequeños a grandes. La segunda es una fórmula de dificultad con esas cuatro cosas. Para sacarla entrenamos al agente sin curriculum en muchos mapas, miramos cuánto tarda en cada uno y ajustamos una fórmula que lo prediga, y luego la comprobamos con mapas nuevos.
 
 El agente es Q-learning con tabla, y explora con un epsilon fijo todo el rato. Si el epsilon fuera bajando con los pasos, el curriculum llegaría al jefe final explorando ya muy poco y el agente sin curriculum no, y la comparación dependería de eso. El alfa y el epsilon los elegimos para que el agente sin curriculum vaya lo mejor posible, y usamos esos mismos en todo. Así, si alguien sale con ventaja, es el agente sin curriculum.
 
@@ -35,7 +35,7 @@ Para medir, cada pocos pasos calculamos con el modelo del entorno la probabilida
 
 ## Experimentos
 
-Cada uno tiene su notebook. E0, E1 y E2 están montados enteros, y en E3, E4, E5 y E6 solo está qué hay que mirar y con qué valores de `config.py`, lo demás lo montáis vosotros.
+Cada uno tiene su notebook. E0, E1 y E2 están hechos, y en E3, E4, E5 y E6 solo está qué hay que mirar y con qué valores de `config.py`, lo demás lo montáis vosotros.
 
 - E0. Comprobar que el entorno hace lo que creemos y sacar la fórmula de dificultad (Gabriel)
 - E1. Elegir el alfa y el epsilon sin curriculum (Gabriel)
@@ -47,7 +47,7 @@ Cada uno tiene su notebook. E0, E1 y E2 están montados enteros, y en E3, E4, E5
 
 ## Quién hace qué
 
-Yo he dejado la memoria montada en la plantilla nueva de Typst, con cada apartado marcado con lo que lleva, y he hecho la base, o sea el repo limpio, todo el código común y los notebooks de E0 a E2 montados. Ahora me toca lanzar E0, E1 y E2, y con lo que salga dejo los valores en `config.py` (los tamaños de cada nivel, el presupuesto de pasos, el alfa, el epsilon, la representación elegida y los jefes finales de E4). Luego Susana y Álvaro os repartís E3, E4, E5 y E6 como queráis, pero no los lancéis hasta que esté relleno. Cada uno hace sus figuras, escribe su parte de la memoria y la cuenta en la presentación.
+Yo he dejado la memoria montada en la plantilla nueva de Typst, con cada apartado marcado con lo que lleva, y he hecho la base, o sea el repo limpio, todo el código común y los notebooks de E0 a E2 montados. También he hecho E0, E1 y E2, y con lo que ha salido está relleno `config.py` (los niveles, el presupuesto de pasos, el alfa, el epsilon, la representación y los jefes finales de E4). Así que Susana y Álvaro ya os podéis repartir E3, E4, E5 y E6 como queráis y lanzarlos. Cada uno hace sus figuras, escribe su parte de la memoria y la cuenta en la presentación.
 
 ## La memoria
 
@@ -69,7 +69,7 @@ El 16 de diciembre a las 19:30 presentamos, y para entonces tiene que estar todo
 
 - [x] Memoria en la plantilla nueva de Typst y `refs.bib` limpio (Gabriel)
 - [x] Repo limpio, código común y notebooks de E0 a E2 montados (Gabriel)
-- [ ] E0, E1 y E2, y `config.py` con los valores (Gabriel)
+- [x] E0, E1 y E2, y `config.py` con los valores (Gabriel)
 - [ ] E3, E4, E5 y E6 con sus figuras (Susana y Álvaro)
 - [ ] Cada uno, sus apartados de la memoria
 - [ ] Resumen, hipótesis, discusión y conclusiones (los tres)

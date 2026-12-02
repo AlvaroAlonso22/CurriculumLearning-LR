@@ -8,7 +8,7 @@ Qué queremos saber, quién hace qué y las fechas están en `PLAN.md`.
 
 ## Cómo está
 
-El código común está hecho y probado. Los experimentos no están lanzados, así que `resultados/` y `figuras/` están vacías y casi todos los números de `config.py` son provisionales.
+El código común está hecho y probado. E0, E1 y E2 están hechos y `config.py` está relleno con lo que ha salido. Solo los ajustes de las estrategias (partidas por nivel, umbral para subir y los de Teacher-Student) están puestos a ojo, y E5 mira si cambian algo.
 
 ## Instalar y abrir
 
@@ -25,9 +25,9 @@ Los cuadernos están en `cuadernos/` y se ejecutan desde ahí, porque importan l
 
 | Cuaderno | Qué hace | Cómo está |
 | --- | --- | --- |
-| `E0_previo` | Comprueba el entorno y saca la fórmula de dificultad | montado, sin lanzar |
-| `E1_ajuste` | Elige el alfa y el epsilon sin curriculum | montado, sin lanzar |
-| `E2_representaciones` | Compara las cuatro formas de ver el estado | montado, sin lanzar |
+| `E0_previo` | Comprueba el entorno y saca la fórmula de dificultad | hecho |
+| `E1_ajuste` | Elige el alfa y el epsilon sin curriculum | hecho |
+| `E2_representaciones` | Compara las cuatro formas de ver el estado | hecho |
 | `E3_principal` | Las tres estrategias de curriculum y los cinco controles | por montar |
 | `E4_barrido` | Sin curriculum contra curriculum estático con jefes finales cada vez más difíciles | por montar |
 | `E5_sensibilidad` | Mueve los ajustes de uno en uno | por montar |
@@ -35,14 +35,14 @@ Los cuadernos están en `cuadernos/` y se ejecutan desde ahí, porque importan l
 
 El orden es E0, E1 y E2, y con lo que sale de cada uno se rellena `config.py`. E3, E4, E5 y E6 usan esos valores, y da igual en qué orden se lancen. No hay que lanzarlos antes de que `config.py` esté relleno, porque los resultados no valdrían.
 
-En E0, E1 y E2, donde pone "Falta contar" va lo que salga. Si sus csv ya están en `resultados/`, el cuaderno los carga y no vuelve a entrenar. Para repetirlo hay que borrarlos, por ejemplo si cambia algo de `config.py`.
+Si los csv de E0, E1 o E2 ya están en `resultados/`, el cuaderno los carga y no vuelve a entrenar. Para repetirlo hay que borrarlos, por ejemplo si cambia algo de `config.py`.
 
 E3, E4, E5 y E6 tienen los imports y una celda con lo que hay que mirar, que se borra cuando el cuaderno esté hecho. Para ver cómo se lanza algo, se guarda y se dibuja, sirve de ejemplo E2.
 
 ## Palabras que salen todo el rato
 
 - **Jefe final**: el mapa difícil, el último nivel. Es donde se mide siempre.
-- **Mandos**: lo que se elige de un mapa, que es el lado, los agujeros (en proporción de casillas), la distancia de la salida a la meta y el `success_rate` (la probabilidad de ir a donde quiere, con 1 no resbala).
+- **Características del mapa**: lo que se elige al fabricarlo, que es el lado, los agujeros (en proporción de casillas), la distancia de la salida a la meta y el `success_rate` (la probabilidad de ir a donde quiere, con 1 no resbala).
 - **Forma de entrenar**: cómo se reparten los pasos entre los niveles. Hay ocho, las de abajo.
 - **Máximo posible**: lo que ganaría la mejor política en ese mapa. Con resbalón no llega a 1.
 - **Umbral**: el 80 % del máximo. Al llegar ahí decimos que lo ha aprendido.

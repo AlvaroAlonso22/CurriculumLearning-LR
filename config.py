@@ -7,8 +7,8 @@ FIGURAS = RAIZ / 'figuras'
 RESULTADOS.mkdir(exist_ok=True)
 FIGURAS.mkdir(exist_ok=True)
 
-# de momento casi todos son provisionales, puestos a ojo. Los de los niveles y el presupuesto
-# salen de E0, el alfa y el epsilon de E1 y la representacion de E2
+# el presupuesto, los niveles, los jefes y la formula salen de E0, el alfa y el epsilon de E1 y la
+# representacion de E2. Los de las estrategias estan puestos a ojo, y E5 mira si cambian algo
 
 # ---- entrenamiento ----
 PRESUPUESTO = 1_000_000    # pasos en total, los mismos para todos, que si no no es justo (E0)
@@ -17,13 +17,13 @@ UMBRAL = 0.8               # decimos que lo ha aprendido cuando gana el 80 % de 
 ULTIMAS = 20               # evaluaciones que se promedian en el rendimiento final
 
 # ---- agente ----
-ALFA = 0.5                 # (E1)
+ALFA = 0.1                 # (E1)
 EPSILON = 0.1              # no baja nunca: si bajara, el curriculum llegaria al jefe final explorando ya poco (E1)
 GAMMA = 0.99
 VALOR_OPTIMISTA = 1.0      # lo mas alto que puede valer una casilla, porque llegar a la meta da 1
 
 # ---- representacion ----
-REPRESENTACION = 'meta_vecinos'   # (E2)
+REPRESENTACION = 'meta'           # (E2)
 LADO_MAX = 12                     # el mapa mas grande que hay, de aqui sale lo grande que es la tabla
 
 # ---- estrategias ----
@@ -41,11 +41,12 @@ SEMILLA_E0 = 10_000                     # la del primer mapa de E0, los demas va
 SALTO_MAPAS = 100_000                   # cada nivel le suma uno de estos a la semilla, para que su mapa sea distinto
 
 # ---- niveles, del mas facil al jefe final (E0) ----
+# el jefe final es el 5 de E4: sin curriculum lo aprende mas o menos la mitad de las veces
 NIVELES = [
-    {'lado': 5, 'agujeros': 0.0, 'distancia': 8, 'success_rate': 1.0},
-    {'lado': 10, 'agujeros': 0.0, 'distancia': 18, 'success_rate': 1.0},
-    {'lado': 10, 'agujeros': 0.2, 'distancia': 18, 'success_rate': 1.0},
-    {'lado': 10, 'agujeros': 0.2, 'distancia': 18, 'success_rate': 0.8},
+    {'lado': 4, 'agujeros': 0.0, 'distancia': 6, 'success_rate': 1.0},
+    {'lado': 9, 'agujeros': 0.0, 'distancia': 16, 'success_rate': 1.0},
+    {'lado': 9, 'agujeros': 0.2, 'distancia': 16, 'success_rate': 1.0},
+    {'lado': 9, 'agujeros': 0.2, 'distancia': 16, 'success_rate': 0.8},
 ]
 
 # ---- jefes finales de E4, de facil a dificil (E0) ----
@@ -53,6 +54,7 @@ JEFES_E4 = [
     {'lado': 5, 'agujeros': 0.0, 'distancia': 8, 'success_rate': 1.0},
     {'lado': 6, 'agujeros': 0.1, 'distancia': 10, 'success_rate': 0.9},
     {'lado': 8, 'agujeros': 0.1, 'distancia': 14, 'success_rate': 0.8},
+    {'lado': 9, 'agujeros': 0.15, 'distancia': 16, 'success_rate': 0.8},
     {'lado': 9, 'agujeros': 0.2, 'distancia': 16, 'success_rate': 0.8},
     {'lado': 10, 'agujeros': 0.2, 'distancia': 18, 'success_rate': 0.8},
     {'lado': 12, 'agujeros': 0.2, 'distancia': 22, 'success_rate': 0.8},
@@ -65,8 +67,8 @@ PRESUPUESTO_E0 = 200_000
 EVALUAR_E0 = 100           # mas a menudo, que los mapas faciles se aprenden en nada
 
 # ---- E1: valores que se prueban y mapas en los que se llega sin curriculum ----
-ALFAS_E1 = [0.05, 0.1, 0.2, 0.3, 0.5, 0.8]
-EPSILONES_E1 = [0.05, 0.1, 0.2, 0.3]
+ALFAS_E1 = [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.8]
+EPSILONES_E1 = [0.05, 0.1, 0.2, 0.3, 0.5]
 NIVELES_E1 = [
     {'lado': 7, 'agujeros': 0.1, 'distancia': 12, 'success_rate': 1.0},
     {'lado': 7, 'agujeros': 0.1, 'distancia': 12, 'success_rate': 0.8},
@@ -91,7 +93,7 @@ VALORES_E5 = {
 
 # ---- formula de dificultad (E0) ----
 # constante, lado, agujeros, resbalon y distancia, para el log10 de los pasos sin curriculum
-FORMULA = None
+FORMULA = [1.2859, 0.0612, 4.5697, 2.036, 0.1145]
 
 # lo que se puede cambiar en un entrenamiento suelto
 AJUSTES = {
