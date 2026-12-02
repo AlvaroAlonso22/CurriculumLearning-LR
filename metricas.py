@@ -24,8 +24,10 @@ def intervalo(valores):
 def tiempo_hasta_umbral(resultado, eje=PASO):
     """Primer paso del eje en el que gana el 80 % del maximo, o None si no llega."""
     curva = resultado['curva']
-    llega = np.flatnonzero(curva[:, PROB] >= config.UMBRAL * resultado['maximo'])
-    return int(curva[llega[0], eje]) if len(llega) else None
+    for fila in curva:
+        if fila[PROB] >= config.UMBRAL * resultado['maximo']:
+            return int(fila[eje])
+    return None
 
 
 def recompensa_total(resultado, eje=PASO):
@@ -49,7 +51,8 @@ def prob_en(resultado, paso):
 
 def metricas(resultado, sin_curriculum=None):
     """Las metricas de un entrenamiento. Para el jumpstart fuerte hace falta el sin curriculum de su semilla."""
-    jumpstart, llegada = resultado['jumpstart'], resultado['llegada']
+    jumpstart = resultado['jumpstart']
+    llegada = resultado['llegada']
     fuerte = None
     if sin_curriculum is not None and llegada is not None:
         fuerte = jumpstart - prob_en(sin_curriculum, llegada)   # se le quita lo que ya ganaba el otro con esos pasos
@@ -87,7 +90,9 @@ def valores(filas, columna, **filtro):
 def resumen_tiempo(filas, columna='tiempo_fuerte', **filtro):
     """Cuantas repeticiones llegan al umbral, cuantas hay y la mediana de las que llegan."""
     llegan = valores(filas, columna, **filtro)
-    mediana = float(np.median(llegan)) if llegan else None
+    mediana = None
+    if llegan:
+        mediana = float(np.median(llegan))
     return len(llegan), len(filtrar(filas, **filtro)), mediana
 
 

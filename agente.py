@@ -16,7 +16,7 @@ class QLearning:
         self.borrar()
 
     def borrar(self):
-        # con listas normales, que para leer 4 numeros sueltos numpy va bastante mas lento
+        # con listas de toda la vida, que numpy para leer 4 numeros sueltos va bastante mas lento
         self.tabla = [[self.valor_inicial] * 4 for _ in range(self.n_filas)]
 
     def elegir(self, fila):
@@ -31,7 +31,7 @@ class QLearning:
 
     def aprender(self, fila, accion, recompensa, fila_sig, terminada):
         objetivo = recompensa
-        if not terminada:   # si solo la ha cortado el limite no ha perdido, asi que se mira lo que viene
+        if not terminada:   # si la ha cortado el limite de pasos no ha perdido, asi que sigue contando lo que viene
             objetivo += self.gamma * max(self.tabla[fila_sig])
         q = self.tabla[fila]
         q[accion] += self.alfa * (objetivo - q[accion])

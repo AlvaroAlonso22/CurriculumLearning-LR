@@ -16,9 +16,9 @@ from representaciones import filas_de, n_filas
 class Nivel:
     """Un nivel ya listo para jugar, con su mapa, su entorno y lo que hace falta para medir en el."""
 
-    def __init__(self, mandos, representacion, semilla_mapa, semilla):
-        self.mapa = mapa_de(mandos, semilla_mapa)
-        self.env = crear_entorno(self.mapa, mandos['success_rate'])
+    def __init__(self, nivel, representacion, semilla_mapa, semilla):
+        self.mapa = mapa_de(nivel, semilla_mapa)
+        self.env = crear_entorno(self.mapa, nivel['success_rate'])
         self.env.reset(seed=semilla)
         self.filas = filas_de(self.mapa, representacion)
         self.modelo = sacar_modelo(self.env)
@@ -37,7 +37,9 @@ def entrenar(niveles, forma, semilla, semilla_mapa=None, guardar_tabla=False, **
     representacion = ajustes['representacion']
     if semilla_mapa is None:
         semilla_mapa = semilla
-    montados = [Nivel(n, representacion, semilla_mapa, semilla + i) for i, n in enumerate(niveles)]
+    montados = []
+    for i, n in enumerate(niveles):   # cada nivel con su mapa, los mismos en todas las formas de entrenar
+        montados.append(Nivel(n, representacion, semilla_mapa + i * config.SALTO_MAPAS, semilla + i))
     jefe = len(montados) - 1
     final = montados[jefe]
 
@@ -50,37 +52,44 @@ def entrenar(niveles, forma, semilla, semilla_mapa=None, guardar_tabla=False, **
     def medir(i):   # que trozo de lo maximo de ese nivel gana ahora mismo
         return montados[i].medir(agente) / montados[i].maximo
 
-    paso = pasos_jefe = 0
-    anterior = llegada = jumpstart = tabla_llegada = None
+    paso = 0
+    pasos_jefe = 0
+    anterior = None        # el nivel de la partida de antes
+    llegada = None         # en que paso juega por primera vez en el jefe final
+    jumpstart = None       # y lo que ya ganaba en ese momento
+    tabla_llegada = None
     curva = []
 
     while paso < ajustes['presupuesto']:
         i = estrategia.siguiente()
-        if forma == 'estatico_sin_transferencia' and anterior not in (None, i):
-            agente.borrar()
+        if forma == 'estatico_sin_transferencia' and anterior is not None and i != anterior:
+            agente.borrar()   # al cambiar de nivel se olvida de todo
         anterior = i
         if paso == 0:
             curva.append((0, 0, i, final.medir(agente)))
         if i == jefe and llegada is None:   # es la primera vez que va a jugar en el jefe final, se apunta lo que sabe
-            llegada, jumpstart = paso, final.medir(agente)
+            llegada = paso
+            jumpstart = final.medir(agente)
             if guardar_tabla:
                 tabla_llegada = [q[:] for q in agente.tabla]
 
         nivel = montados[i]
         casilla, _ = nivel.env.reset()
-        acabada = ganada = False
+        acabada = False
+        ganada = False
         while not acabada and paso < ajustes['presupuesto']:
             fila = nivel.filas[casilla]
             accion = agente.elegir(fila)
             casilla, recompensa, terminada, cortada, _ = nivel.env.step(accion)
             agente.aprender(fila, accion, recompensa, nivel.filas[casilla], terminada)
             paso += 1
-            pasos_jefe += i == jefe
+            if i == jefe:
+                pasos_jefe += 1
             acabada = terminada or cortada
             ganada = recompensa > 0
             if paso % ajustes['evaluar_cada'] == 0:
                 curva.append((paso, pasos_jefe, i, final.medir(agente)))
-        if acabada:   # si se ha acabado el presupuesto a media partida, esa no cuenta
+        if acabada:   # si se acaba el presupuesto a media partida, esa no cuenta
             estrategia.fin_partida(i, ganada, medir)
 
     return {

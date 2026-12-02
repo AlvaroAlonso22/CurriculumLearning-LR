@@ -32,12 +32,13 @@ def sacar_modelo(env):
 
 def prob_ganar(modelo, politica, inicio, limite):
     """Probabilidad exacta de llegar a la meta en como mucho limite pasos."""
+    # de cada casilla a cada casilla, juntando las cuatro acciones segun lo que las elige
     transicion = np.einsum('sa,sat->st', politica, modelo)
     dist = np.zeros(len(modelo))   # con que probabilidad esta en cada casilla
     dist[inicio] = 1
     for _ in range(limite):
         dist = dist @ transicion
-    return float(dist[-1])   # la meta es la ultima casilla y de ahi no se sale, lo que haya es lo que ha ganado
+    return float(dist[-1])   # la meta es la ultima casilla y de ahi ya no se mueve, o sea que es lo que gana
 
 
 def maximo_posible(modelo, inicio, limite):

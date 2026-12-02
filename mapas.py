@@ -1,4 +1,4 @@
-"""Para hacer mapas de Frozen Lake con los mandos que queramos, y la formula que dice lo dificiles que son."""
+"""Para hacer mapas de Frozen Lake como queramos (lado, agujeros, distancia y resbalon), y la formula que dice lo dificiles que son."""
 from collections import deque
 
 import numpy as np
@@ -26,12 +26,12 @@ def generar_mapa(lado, agujeros, distancia, semilla):
     """Mapa con la meta abajo a la derecha y la salida a la distancia pedida."""
     rng = np.random.default_rng(semilla)
     n_agujeros = round(agujeros * lado**2)
-    for _ in range(20_000):
+    for _ in range(20_000):   # se sortea hasta que sale uno que vale
         hielo = np.ones(lado**2, dtype=bool)
-        hielo[rng.choice(lado**2 - 1, n_agujeros, replace=False)] = False   # el -1 deja fuera la meta
+        hielo[rng.choice(lado**2 - 1, n_agujeros, replace=False)] = False   # con el -1 nunca cae en la meta
         hielo = hielo.reshape(lado, lado)
         salidas = np.argwhere(distancias_a_la_meta(hielo) == distancia)
-        if len(salidas) == 0:   # no hay camino o ninguno es asi de largo, asi que se sortea otra vez
+        if len(salidas) == 0:   # o no hay camino o ninguno es asi de largo, pues otro
             continue
         f, c = rng.choice(salidas)
         letras = np.where(hielo, 'F', 'H')
@@ -42,24 +42,24 @@ def generar_mapa(lado, agujeros, distancia, semilla):
 
 
 def mapa_de(nivel, semilla):
-    """Mapa de un nivel (un diccionario con los mandos) con una semilla."""
+    """Mapa de un nivel (un diccionario con lado, agujeros, distancia y success_rate) con una semilla."""
     return generar_mapa(nivel['lado'], nivel['agujeros'], nivel['distancia'], semilla)
 
 
-def mandos(nivel):
-    """Los cuatro mandos en el orden de la formula, con un 1 delante para la constante."""
+def caracteristicas(nivel):
+    """Lado, agujeros, resbalon y distancia en el orden de la formula, con un 1 delante para la constante."""
     return [1, nivel['lado'], nivel['agujeros'], 1 - nivel['success_rate'], nivel['distancia']]
 
 
 def dificultad(nivel, formula=None):
     """log10 de los pasos que se espera que tarde el agente sin curriculum."""
-    if formula is None:
+    if formula is None:   # si no se le da ninguna, la que haya salido en E0
         formula = config.FORMULA
-    return float(np.dot(mandos(nivel), formula))
+    return float(np.dot(caracteristicas(nivel), formula))
 
 
 def niveles_hasta(jefe):
-    """Los niveles que llevan a un jefe final, cada uno con un mando mas que el anterior."""
+    """Los niveles que llevan a un jefe final, cada uno con una dificultad mas que el anterior."""
     lado = jefe['lado']
     pequeno = max(3, lado // 2)
     facil = {'lado': pequeno, 'agujeros': 0.0, 'distancia': 2 * (pequeno - 1), 'success_rate': 1.0}
