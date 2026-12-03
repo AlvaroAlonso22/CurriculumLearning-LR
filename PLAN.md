@@ -45,6 +45,20 @@ Cada uno tiene su notebook. E0, E1 y E2 están hechos, y en E3, E4, E5 y E6 solo
 - E5. Mover los hiperparámetros de uno en uno y ver si el curriculum sigue ganando
 - E6. Meter los agujeros antes que el resbalón y al revés
 
+## Antes de lanzar E3 a E6
+
+Lo que ha salido de E0 a E2 y os afecta (los detalles estan en cada notebook):
+
+- No toquéis los valores de `config.py`. Si cambia el alfa, el epsilon, la representación o algo de los mapas, lo de E0 a E2 deja de valer y habría que relanzarlo. En E5 cada ajuste se cambia en el trabajo (`alfa=0.2`), no en `config.py`.
+- El jefe final de E3, E5 y E6 es un 9x9 con un 20 % de agujeros, la salida a 16 casillas de la meta y `success_rate` 0,8 (el quinto de `JEFES_E4`). Lo elegimos porque sin curriculum lo aprende más o menos la mitad de las veces (6 de 10 mapas en E0), así que hay sitio para que el curriculum gane o pierda. Contad con que en bastantes semillas sin curriculum no llegue al umbral. Ahí lo que cuenta es cuántas llegan y la recompensa total, no solo los pasos.
+- La representación es `meta`, o sea cuántas filas y columnas le faltan hasta la meta. No ve los agujeros, y en los niveles el segundo no tiene y el tercero sí. En E3 mirad en la curva si baja de golpe al pasar al tercero. En E6, con el otro orden, los agujeros no salen hasta el jefe final.
+- En E2 el jumpstart salió casi 0 porque el mapa grande tenía salidas más lejos de la meta que nada de lo que el agente había visto antes. Aquí el segundo nivel ya está a 16 casillas como el jefe, así que seguramente no pase, pero no lo hemos comprobado.
+- El estático casi no gasta pasos en los fáciles. Con 300 partidas por nivel, en la semilla 0 llega al jefe final en el paso 28 000 de 1.000.000. Las partidas por nivel, el umbral para subir y lo de Teacher-Student están puestos a ojo, y para eso está E5.
+- En E4 los dos jefes más difíciles casi nunca se aprenden sin curriculum (1 de 10 y 0 de 10 en E0), así que ahí el ahorro en pasos no se puede calcular y hay que tirar de cuántas llegan y de la recompensa total. Para ordenar los jefes por dificultad está la fórmula (`dificultad`, en `mapas.py`), pero en los difíciles se queda corta: en el jefe de E3 dice unos 98 000 pasos y los mapas que sí aprende tardan unos 694 000. En F5 usadla para ordenar, no como pasos de verdad.
+- Para F7 hace falta lanzar con `guardar_tabla=True`, que devuelve la tabla al llegar al jefe (`tabla_llegada`). Con `meta` la tabla va por filas y no por casillas, así que cada casilla se pasa a su fila con `filas`, que también lo devuelve `entrenar`.
+- Cada entrenamiento de 1.000.000 de pasos tarda unos 10 s en mi portátil y `lanzar` hace varios a la vez (todos los núcleos menos dos), así que E3 son unos pocos minutos. Antes de lanzar uno entero, probadlo con 2 semillas y 50 000 pasos.
+- Las figuras se hacen con `graficas.py`, que ya tiene el color y el nombre de cada forma de entrenar, y se guardan con `guardar(fig, 'F4')`, igual que F1 a F3. Lo que lleva cada una (F4 a F7) está en la memoria, en su hueco.
+
 ## Quién hace qué
 
 Yo he dejado la memoria montada en la plantilla nueva de Typst, con cada apartado marcado con lo que lleva, y he hecho la base, o sea el repo limpio, todo el código común y los notebooks de E0 a E2 montados. También he hecho E0, E1 y E2, y con lo que ha salido está relleno `config.py` (los niveles, el presupuesto de pasos, el alfa, el epsilon, la representación y los jefes finales de E4). Así que Susana y Álvaro ya os podéis repartir E3, E4, E5 y E6 como queráis y lanzarlos. Cada uno hace sus figuras, escribe su parte de la memoria y la cuenta en la presentación.
