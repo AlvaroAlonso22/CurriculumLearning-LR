@@ -84,8 +84,9 @@ El 16 de diciembre a las 19:30 presentamos, y para entonces tiene que estar todo
 - [x] Memoria en la plantilla nueva de Typst y `refs.bib` limpio (Gabriel)
 - [x] Repo limpio, código común y notebooks de E0 a E2 montados (Gabriel)
 - [x] E0, E1 y E2, y `config.py` con los valores (Gabriel)
+- [x] Hipótesis, 5.1, 5.2, 5.3, 5.6, 6.1 y 6.2 de la memoria, ya en typst.app (Gabriel)
 - [ ] E3, E4, E5 y E6 con sus figuras (Susana y Álvaro)
-- [ ] Cada uno, sus apartados de la memoria
-- [ ] Resumen, hipótesis, discusión y conclusiones (los tres)
+- [ ] 5.4, 5.5, 5.7, 6.3, 6.4 y 6.5 de la memoria (Susana y Álvaro)
+- [ ] Resumen, discusión y conclusiones (los tres)
 - [ ] Diapositivas y ensayo (los tres)
 - [ ] Repasar la memoria entera y entregarla (los tres)
