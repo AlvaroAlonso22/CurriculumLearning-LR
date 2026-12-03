@@ -67,7 +67,7 @@ Todas tienen los mismos pasos. En el código se llaman así (`FORMAS`, en `estra
 ## Los .py
 
 - `config.py`: todos los valores (presupuesto, semillas, niveles, ajustes del agente). Los números no se ponen a mano en los cuadernos.
-- `mapas.py`: genera los mapas, saca los niveles que llevan a un jefe final y calcula la dificultad con la fórmula.
+- `mapas.py`: genera los mapas, saca los mapas de todos los niveles a partir del del jefe final (`mapas_de`), los niveles que llevan a un jefe final y la dificultad con la fórmula.
 - `entorno.py`: el FrozenLake de Gymnasium, su modelo y lo que se calcula con él sin jugar (probabilidad exacta de ganar, máximo posible y `D_exp`).
 - `representaciones.py`: las cuatro formas de pasar de una casilla a una fila de la tabla Q.
 - `agente.py`: Q-learning.
