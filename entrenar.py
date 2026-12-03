@@ -9,15 +9,15 @@ import config
 from agente import QLearning
 from entorno import crear_entorno, d_exp, limite_pasos, maximo_posible, prob_ganar, sacar_modelo, salida
 from estrategias import crear_estrategia
-from mapas import mapa_de
+from mapas import mapa_de, mapas_de
 from representaciones import filas_de, n_filas
 
 
 class Nivel:
     """Un nivel ya listo para jugar, con su mapa, su entorno y lo que hace falta para medir en el."""
 
-    def __init__(self, nivel, representacion, semilla_mapa, semilla):
-        self.mapa = mapa_de(nivel, semilla_mapa)
+    def __init__(self, nivel, representacion, semilla_mapa, semilla, mapa=None):
+        self.mapa = mapa if mapa is not None else mapa_de(nivel, semilla_mapa)
         self.env = crear_entorno(self.mapa, nivel['success_rate'])
         self.env.reset(seed=semilla)
         self.filas = filas_de(self.mapa, representacion)
@@ -37,9 +37,10 @@ def entrenar(niveles, forma, semilla, semilla_mapa=None, guardar_tabla=False, **
     representacion = ajustes['representacion']
     if semilla_mapa is None:
         semilla_mapa = semilla
-    montados = []
-    for i, n in enumerate(niveles):   # cada nivel con su mapa, los mismos en todas las formas de entrenar
-        montados.append(Nivel(n, representacion, semilla_mapa + i * config.SALTO_MAPAS, semilla + i))
+    # todos los niveles salen del mapa del jefe final, y son los mismos en todas las formas de entrenar
+    mapas = mapas_de(niveles, semilla_mapa)
+    montados = [Nivel(n, representacion, semilla_mapa, semilla + i, mapa=m)
+                for i, (n, m) in enumerate(zip(niveles, mapas))]
     jefe = len(montados) - 1
     final = montados[jefe]
 

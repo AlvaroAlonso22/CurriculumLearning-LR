@@ -38,7 +38,7 @@ EPSILON_TS = 0.1           # de vez en cuando elige un nivel cualquiera, por no 
 SEMILLAS = list(range(30))
 SEMILLAS_E1 = list(range(1000, 1005))   # solo para elegir alfa y epsilon, luego no se vuelven a usar
 SEMILLA_E0 = 10_000                     # la del primer mapa de E0, los demas van seguidos
-SALTO_MAPAS = 100_000                   # cada nivel le suma uno de estos a la semilla, para que su mapa sea distinto
+SALTO_MAPAS = 100_000                   # si los niveles no salen del mapa del jefe, se prueba otro con la semilla uno de estos mas alla
 
 # ---- niveles, del mas facil al jefe final (E0) ----
 # el jefe final es el 5 de E4: sin curriculum lo aprende mas o menos la mitad de las veces

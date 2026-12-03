@@ -46,6 +46,47 @@ def mapa_de(nivel, semilla):
     return generar_mapa(nivel['lado'], nivel['agujeros'], nivel['distancia'], semilla)
 
 
+def trozo_del_jefe(jefe, nivel, rng):
+    """El mapa de un nivel sacado del mapa del jefe final: su esquina de la meta, con sus agujeros o sin ninguno.
+
+    Devuelve None si ese trozo no vale (no tiene los agujeros del nivel o ninguna casilla a la distancia pedida)."""
+    lado = nivel['lado']
+    corte = len(jefe) - lado   # lo que sobra arriba y a la izquierda
+    hielo = np.array([[letra != 'H' for letra in fila[corte:]] for fila in jefe[corte:]])
+    if nivel['agujeros'] == 0:
+        hielo[:] = True   # el mismo mapa sin agujeros
+    elif (~hielo).sum() != round(nivel['agujeros'] * lado**2):
+        return None
+    distancias = distancias_a_la_meta(hielo)
+    # la salida, la del jefe si cae dentro del trozo y a la distancia pedida, y si no otra que si lo este
+    f, c = next((f, c) for f, fila in enumerate(jefe) for c, letra in enumerate(fila) if letra == 'S')
+    f, c = f - corte, c - corte
+    if not (0 <= f < lado and 0 <= c < lado and distancias[f, c] == nivel['distancia']):
+        salidas = np.argwhere(distancias == nivel['distancia'])
+        if len(salidas) == 0:
+            return None
+        f, c = rng.choice(salidas)
+    letras = np.where(hielo, 'F', 'H')
+    letras[f, c] = 'S'
+    letras[-1, -1] = 'G'
+    return [''.join(fila) for fila in letras]
+
+
+def mapas_de(niveles, semilla):
+    """Los mapas de todos los niveles, sacados del mapa del jefe final (el ultimo nivel).
+
+    El jefe sale igual que con mapa_de, asi que con un nivel solo el mapa es el mismo de siempre. Si algun
+    trozo no vale se sortea otro jefe, cada vez con la semilla un SALTO_MAPAS mas alla."""
+    for intento in range(1000):
+        semilla_jefe = semilla + intento * config.SALTO_MAPAS
+        jefe = mapa_de(niveles[-1], semilla_jefe)
+        rng = np.random.default_rng([semilla_jefe, 1])   # para las salidas, aparte para no cambiar el jefe
+        mapas = [trozo_del_jefe(jefe, n, rng) for n in niveles]
+        if all(m is not None for m in mapas):
+            return mapas
+    raise ValueError(f'no sale ningun jefe con el que valgan todos los niveles, semilla {semilla}')
+
+
 def caracteristicas(nivel):
     """Lado, agujeros, resbalon y distancia en el orden de la formula, con un 1 delante para la constante."""
     return [1, nivel['lado'], nivel['agujeros'], 1 - nivel['success_rate'], nivel['distancia']]
