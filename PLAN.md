@@ -57,7 +57,7 @@ Lo que ha salido de E0 a E2 y os afecta (los detalles estan en cada notebook):
 - En E4 los dos jefes más difíciles casi nunca se aprenden sin curriculum (1 de 10 y 0 de 10 en E0), así que ahí el ahorro en pasos no se puede calcular y hay que tirar de cuántas llegan y de la recompensa total. Para ordenar los jefes por dificultad está la fórmula (`dificultad`, en `mapas.py`), pero en los difíciles se queda corta: en el jefe de E3 dice unos 98 000 pasos y los mapas que sí aprende tardan unos 694 000. En F5 usadla para ordenar, no como pasos de verdad.
 - Para F7 hace falta lanzar con `guardar_tabla=True`, que devuelve la tabla al llegar al jefe (`tabla_llegada`). Con `meta` la tabla va por filas y no por casillas, así que cada casilla se pasa a su fila con `filas`, que también lo devuelve `entrenar`.
 - Cada entrenamiento de 1.000.000 de pasos tarda unos 10 s en mi portátil y `lanzar` hace varios a la vez (todos los núcleos menos dos), así que E3 son unos pocos minutos. Antes de lanzar uno entero, probadlo con 2 semillas y 50 000 pasos.
-- Las figuras se hacen con `graficas.py`, que ya tiene el color y el nombre de cada forma de entrenar, y se guardan con `guardar(fig, 'F4')`, igual que F1 a F3. Lo que lleva cada una (F4 a F7) está en la memoria, en su hueco.
+- Las figuras se hacen con `graficas.py`, que ya tiene el color y el nombre de cada forma de entrenar, y se guardan con `guardar(fig, 'F4_principal')`, con su número y un nombre corto como F1 a F3 (F5_barrido, F6_sensibilidad y F7_valores). Lo que lleva cada una está en la memoria, en su hueco, y ese hueco ya dice el nombre del archivo.
 
 ## Quién hace qué
 
