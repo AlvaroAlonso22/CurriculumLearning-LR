@@ -29,7 +29,7 @@ Los cuadernos están en `cuadernos/` y se ejecutan desde ahí, porque importan l
 | `E1_ajuste` | Elige el alfa y el epsilon sin curriculum | hecho |
 | `E2_representaciones` | Compara las cuatro formas de ver el estado | hecho |
 | `E3_principal` | Las tres estrategias de curriculum y los cinco controles | hecho |
-| `E4_barrido` | Sin curriculum contra curriculum estático con jefes finales cada vez más difíciles | por montar |
+| `E4_barrido` | Sin curriculum contra curriculum estático con jefes finales cada vez más difíciles | hecho |
 | `E5_sensibilidad` | Mueve los ajustes de uno en uno | por montar |
 | `E6_orden` | Los agujeros antes que el resbalón y al revés | por montar |
 
