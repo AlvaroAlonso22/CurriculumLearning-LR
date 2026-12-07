@@ -103,10 +103,10 @@ def gana(valores_a, valores_b):
     return bool(media_a - ancho_a > media_b + ancho_b)
 
 
-def ahorro(filas, **filtro):
-    """Pasos que ahorra el estatico, semilla a semilla, y en cuantas semillas llega solo uno de los dos."""
+def ahorro(filas, curriculum='estatico', **filtro):
+    """Pasos que ahorra el curriculum, semilla a semilla, y en cuantas semillas llega solo uno de los dos."""
     sin = {f['semilla']: f['tiempo_fuerte'] for f in filtrar(filas, forma='sin_curriculum', **filtro)}
-    con = {f['semilla']: f['tiempo_fuerte'] for f in filtrar(filas, forma='estatico', **filtro)}
+    con = {f['semilla']: f['tiempo_fuerte'] for f in filtrar(filas, forma=curriculum, **filtro)}
     return {
         'pasos': [sin[s] - con[s] for s in sin if sin[s] is not None and con[s] is not None],
         'solo_estatico': sum(sin[s] is None and con[s] is not None for s in sin),

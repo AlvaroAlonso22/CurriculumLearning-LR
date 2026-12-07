@@ -1,0 +1,22 @@
+ajuste,valor,curriculum,llegan sin,llegan con,ahorro mediano,total fuerte,total debil,final,optimista contra curriculum
+alfa,0.1,estatico,19,24,237000.0,estatico,estatico,se tocan,se tocan
+alfa,0.2,estatico,20,27,346250.0,estatico,estatico,se tocan,se tocan
+alfa,0.3,estatico,20,28,286250.0,estatico,estatico,se tocan,se tocan
+alfa,0.5,estatico,20,28,322750.0,se tocan,se tocan,se tocan,se tocan
+alfa,0.8,estatico,20,27,331000.0,se tocan,se tocan,se tocan,se tocan
+epsilon,0.05,estatico,18,23,170000.0,estatico,estatico,se tocan,se tocan
+epsilon,0.1,estatico,19,24,237000.0,estatico,estatico,se tocan,se tocan
+epsilon,0.2,estatico,20,26,301250.0,estatico,estatico,se tocan,se tocan
+epsilon,0.3,estatico,20,27,313500.0,estatico,estatico,se tocan,se tocan
+gamma,0.9,estatico,9,15,262500.0,estatico,estatico,se tocan,se tocan
+gamma,0.95,estatico,14,20,242000.0,estatico,estatico,se tocan,se tocan
+gamma,0.99,estatico,19,24,237000.0,estatico,estatico,se tocan,se tocan
+gamma,0.999,estatico,18,19,109750.0,se tocan,se tocan,se tocan,se tocan
+partidas_por_nivel,50,estatico,19,26,247000.0,estatico,estatico,se tocan,
+partidas_por_nivel,100,estatico,19,26,254250.0,estatico,estatico,se tocan,
+partidas_por_nivel,300,estatico,19,24,237000.0,estatico,estatico,se tocan,
+partidas_por_nivel,1000,estatico,19,25,246500.0,estatico,estatico,se tocan,
+umbral_subir,0.5,adaptativo,19,25,298750.0,adaptativo,adaptativo,se tocan,
+umbral_subir,0.65,adaptativo,19,25,298000.0,adaptativo,adaptativo,se tocan,
+umbral_subir,0.8,adaptativo,19,25,298000.0,adaptativo,adaptativo,se tocan,
+umbral_subir,0.95,adaptativo,19,24,270500.0,adaptativo,adaptativo,se tocan,

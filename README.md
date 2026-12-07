@@ -8,7 +8,7 @@ Qué queremos saber, quién hace qué y las fechas están en `PLAN.md`.
 
 ## Cómo está
 
-El código común está hecho y probado. E0, E1 y E2 están hechos y `config.py` está relleno con lo que ha salido. Solo los ajustes de las estrategias (partidas por nivel, umbral para subir y los de Teacher-Student) están puestos a ojo, y E5 mira si cambian algo.
+El código común está hecho y probado. E0, E1 y E2 están hechos y `config.py` está relleno con lo que ha salido. Solo los ajustes de las estrategias (partidas por nivel, umbral para subir y los de Teacher-Student) están puestos a ojo, y E5 ha visto que las partidas por nivel y el umbral para subir no cambian el resultado. E3, E4 y E5 están hechos y falta E6.
 
 ## Instalar y abrir
 
@@ -30,7 +30,7 @@ Los cuadernos están en `cuadernos/` y se ejecutan desde ahí, porque importan l
 | `E2_representaciones` | Compara las cuatro formas de ver el estado | hecho |
 | `E3_principal` | Las tres estrategias de curriculum y los cinco controles | hecho |
 | `E4_barrido` | Sin curriculum contra curriculum estático con jefes finales cada vez más difíciles | hecho |
-| `E5_sensibilidad` | Mueve los ajustes de uno en uno | por montar |
+| `E5_sensibilidad` | Mueve los ajustes de uno en uno | hecho |
 | `E6_orden` | Los agujeros antes que el resbalón y al revés | por montar |
 
 El orden es E0, E1 y E2, y con lo que sale de cada uno se rellena `config.py`. E3, E4, E5 y E6 usan esos valores, y da igual en qué orden se lancen. No hay que lanzarlos antes de que `config.py` esté relleno, porque los resultados no valdrían.
