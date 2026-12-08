@@ -89,7 +89,7 @@ El 16 de diciembre a las 19:30 presentamos, y para entonces tiene que estar todo
 - [x] E3, E4, E5 y E6 con sus figuras (Susana y Álvaro)
 - [x] 5.4, 5.5, 5.7, 6.3, 6.4 y 6.5 de la memoria, con F6 y las tablas de E5 y E6 en el apéndice (Susana y Álvaro)
 - [x] La frase del resultado principal en el resumen (los tres)
-- [ ] Discusión y conclusiones (los tres)
+- [x] Discusión y conclusiones (Gabriel)
 - [ ] Lo que queda suelto de la memoria, en la lista de abajo (los tres)
 - [ ] Estructurar bien la memoria y dejarla bonita: que cada figura y tabla caiga cerca de donde se cita y sin huecos en blanco, que no se pase de las 9 páginas más referencias, recortar donde sobre y que el formato sea igual en todos los apartados (los tres)
 - [ ] Hacer la presentación de clase y ensayarla, para el 16 de diciembre (los tres)
@@ -98,11 +98,4 @@ El 16 de diciembre a las 19:30 presentamos, y para entonces tiene que estar todo
 
 ## Lo que queda de la memoria
 
-Lo que todavía tiene un `#pendiente[` en typst. Antes de entregar no puede quedar ninguno (se busca `pendiente[` en todos los archivos).
-
-- **Discusión** (`07-discusion.typ`, unas 0,8 páginas). Hipótesis por hipótesis, de H1 a H4, con las limitaciones. La idea principal es que la ventaja del curriculum no viene de llegar al jefe sabiendo ganar, sino de no empezar con la tabla vacía (E6), y que el optimista consigue lo mismo. Explorar más al azar no sirve (subir epsilon no ayuda al sin curriculum en E5); lo que sirve es explorar con rumbo, por la tabla transferida o por la optimista. Las cifras están en el «En resumen» de E3 a E6.
-- **Conclusiones** (`08-conclusiones.typ`, unas 0,3 páginas). La respuesta al título en tres frases y el trabajo futuro (DQN, reutilización de políticas y ver si el curriculum aporta algo más que el optimista cuando no se puede inicializar todo optimista).
-- **Introducción** (`01-introduccion.typ`). Decidir si se quita la primera referencia, el libro de la asignatura, como dice la nota.
-- **Apéndice** (`09-apendice.typ`). Los mapas de ejemplo de cada nivel, que todavía no tienen dueño.
-- **Metodología** (`05-metodologia.typ`). Quitar la nota del principio sobre la extensión (1,75 páginas) cuando esté claro que cabe.
-- **Párrafo de la Figura 5 en 6.3.** Si no se ha hecho ya, hablar con Gabriel de la frase que matiza «todo lo que sabe al llegar al jefe lo aprende en el nivel con agujeros» con lo que salió en E6.
+Ya no queda ningún `#pendiente[` (8 dic.): están la discusión, las conclusiones y el apéndice con los siete jefes de E4 (F8), y el libro de Sutton y Barto se ha quitado. Falta recortarla a 10 páginas.
