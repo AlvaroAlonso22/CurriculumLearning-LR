@@ -65,7 +65,7 @@ Yo he dejado la memoria montada en la plantilla nueva de Typst, con cada apartad
 
 ## La memoria
 
-Lo de Susana se queda como está (intro, fundamentos y trabajo relacionado). Detrás van las preguntas e hipótesis, la metodología, los resultados con un apartado por experimento, la discusión y las conclusiones. Salen unas 9 páginas más las referencias, y la mayor parte del espacio es para los resultados, que llevan casi todas las figuras. Cada uno escribe lo de sus experimentos, y el resumen, las hipótesis, la discusión y las conclusiones los hacemos entre los tres. La bibliografía ya está cerrada, asi que no hace falta buscar más artículos.
+Lo de Susana se queda como está (intro, fundamentos y trabajo relacionado). Detrás van las preguntas e hipótesis, la metodología, los resultados con un apartado por experimento, la discusión y las conclusiones. Ahora salen 14 páginas contando las referencias y el apéndice, y hay que dejarla en 10. La mayor parte del espacio es para los resultados, que llevan casi todas las figuras. Cada uno escribe lo de sus experimentos, y el resumen, las hipótesis, la discusión y las conclusiones los hacemos entre los tres. La bibliografía ya está cerrada, asi que no hace falta buscar más artículos.
 
 ## Normas del repo
 
@@ -90,11 +90,11 @@ El 16 de diciembre a las 19:30 presentamos, y para entonces tiene que estar todo
 - [x] 5.4, 5.5, 5.7, 6.3, 6.4 y 6.5 de la memoria, con F6 y las tablas de E5 y E6 en el apéndice (Susana y Álvaro)
 - [x] La frase del resultado principal en el resumen (los tres)
 - [x] Discusión y conclusiones (Gabriel)
-- [ ] Lo que queda suelto de la memoria, en la lista de abajo (los tres)
-- [ ] Estructurar bien la memoria y dejarla bonita: que cada figura y tabla caiga cerca de donde se cita y sin huecos en blanco, que no se pase de las 9 páginas más referencias, recortar donde sobre y que el formato sea igual en todos los apartados (los tres)
+- [x] Lo que queda suelto de la memoria, en la lista de abajo (Gabriel, 8 dic.)
+- [ ] Estructurar bien la memoria y dejarla bonita: que cada figura y tabla caiga cerca de donde se cita y sin huecos en blanco, que no se pase de las 10 páginas, recortar donde sobre y que el formato sea igual en todos los apartados (los tres). Las figuras y el formato ya estan (8 dic.), falta recortar
 - [ ] Hacer la presentación de clase y ensayarla, para el 16 de diciembre (los tres)
-- [ ] Revisar los notebooks de E0 a E6: que se ejecuten de principio a fin sin errores, que no quede ninguna celda de «lo que hay que mirar» y que lo que dicen cuadre con la memoria (los tres)
-- [ ] Repasar la memoria entera y entregarla (los tres)
+- [x] Revisar los notebooks de E0 a E6: que se ejecuten de principio a fin sin errores, que no quede ninguna celda de «lo que hay que mirar» y que lo que dicen cuadre con la memoria (Gabriel, 8 dic., reejecutados todos en su portatil)
+- [ ] Repasar la memoria entera y entregarla (los tres). Gabriel ya la ha repasado una vez (8 dic.): las cifras cuadran con lo reejecutado
 
 ## Lo que queda de la memoria
 
