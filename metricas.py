@@ -109,7 +109,7 @@ def ahorro(filas, curriculum='estatico', **filtro):
     con = {f['semilla']: f['tiempo_fuerte'] for f in filtrar(filas, forma=curriculum, **filtro)}
     return {
         'pasos': [sin[s] - con[s] for s in sin if sin[s] is not None and con[s] is not None],
-        'solo_estatico': sum(sin[s] is None and con[s] is not None for s in sin),
+        'solo_curriculum': sum(sin[s] is None and con[s] is not None for s in sin),
         'solo_sin_curriculum': sum(sin[s] is not None and con[s] is None for s in sin),
     }
 

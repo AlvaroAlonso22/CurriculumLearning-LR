@@ -32,7 +32,8 @@ class Nivel:
 
 
 def entrenar(niveles, forma, semilla, semilla_mapa=None, guardar_tabla=False, **cambios):
-    """Entrena una vez. Los niveles van del mas facil al jefe final, y lo que se pase de mas cambia config.AJUSTES."""
+    """Entrena una vez. Los niveles van del mas facil al jefe final, y lo que se pase de mas sustituye a lo de
+    config.AJUSTES solo en este entrenamiento."""
     ajustes = {**config.AJUSTES, **cambios}
     representacion = ajustes['representacion']
     if semilla_mapa is None:

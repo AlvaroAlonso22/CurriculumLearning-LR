@@ -41,7 +41,7 @@ SEMILLA_E0 = 10_000                     # la del primer mapa de E0, los demas va
 SALTO_MAPAS = 100_000                   # si los niveles no salen del mapa del jefe, se prueba otro con la semilla uno de estos mas alla
 
 # ---- niveles, del mas facil al jefe final (E0) ----
-# el jefe final es el 5 de E4: sin curriculum lo aprende mas o menos la mitad de las veces
+# el jefe final es el 5 de E4: sin curriculum lo aprende unas 6 de cada 10 veces (6 de 10 en E0 y 19 de 30 en E3)
 NIVELES = [
     {'lado': 4, 'agujeros': 0.0, 'distancia': 6, 'success_rate': 1.0},
     {'lado': 9, 'agujeros': 0.0, 'distancia': 16, 'success_rate': 1.0},

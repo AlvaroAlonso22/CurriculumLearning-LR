@@ -2,6 +2,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.container import ErrorbarContainer
 from matplotlib.ticker import FuncFormatter
 
 import config
@@ -75,6 +76,11 @@ def guardar(fig, nombre_figura):
     print(f'Guardada {nombre_figura}')
 
 
+def sin_barras(manejadores):
+    """Para la leyenda, de cada errorbar solo la linea con su punto, sin dibujar la barra de error."""
+    return [m[0] if isinstance(m, ErrorbarContainer) else m for m in manejadores]
+
+
 def dibujar_curva(ax, forma, x, media, ancho):
     """La media de las semillas y su banda del 95 %."""
     c, linea, texto = FORMAS[forma]
@@ -108,8 +114,9 @@ def dibujar_valores(ax, mapa, filas, tabla):
     sin_aprender = fuera | (q.max(axis=1) == q.min(axis=1))
     valor = np.ma.masked_array(q.max(axis=1).reshape(lado, lado), sin_aprender.reshape(lado, lado))
     dibujar_mapa(ax, mapa)
-    # los valores caen muy deprisa al alejarse de la meta, con la raiz se distinguen mejor
-    ax.imshow(np.sqrt(np.clip(valor, 0, 1)), cmap='Blues', vmin=-0.3, vmax=1)
+    # los valores caen muy deprisa al alejarse de la meta, con la raiz se distinguen mejor. La escala no llega al
+    # azul mas oscuro, para que se vean encima las flechas negras
+    ax.imshow(np.sqrt(np.clip(valor, 0, 1)), cmap='Blues', vmin=-0.3, vmax=1.5)
     hacia = [(-1, 0), (0, 1), (1, 0), (0, -1)]   # izquierda, abajo, derecha y arriba, en x e y
     for s, acciones in enumerate(q):
         f, c = divmod(s, lado)
@@ -117,7 +124,7 @@ def dibujar_valores(ax, mapa, filas, tabla):
             continue
         dx, dy = hacia[acciones.argmax()]
         ax.annotate('', (c + 0.38 * dx, f + 0.38 * dy), (c - 0.38 * dx, f - 0.38 * dy),
-                    arrowprops={'arrowstyle': '->', 'lw': 1, 'color': '#E69F00', 'mutation_scale': 7,
+                    arrowprops={'arrowstyle': '->', 'lw': 1, 'color': 'black', 'mutation_scale': 7,
                                 'shrinkA': 0, 'shrinkB': 0})
     f, c = divmod(''.join(mapa).index('S'), lado)
     ax.text(c, f, 'S', ha='center', va='center', weight='bold', fontsize=8, zorder=5,
