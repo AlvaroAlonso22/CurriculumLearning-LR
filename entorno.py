@@ -8,10 +8,12 @@ def limite_pasos(mapa):
     return 3 * len(mapa)**2
 
 
-def crear_entorno(mapa, success_rate):
-    """FrozenLake con un mapa propio y el limite de pasos que le toca."""
+def crear_entorno(mapa, success_rate, limite=None):
+    """FrozenLake con un mapa propio y el limite de pasos que le toca, o el que se le de."""
+    if limite is None:
+        limite = limite_pasos(mapa)
     return gym.make('FrozenLake-v1', desc=mapa, is_slippery=True, success_rate=success_rate,
-                    max_episode_steps=limite_pasos(mapa), disable_env_checker=True)
+                    max_episode_steps=limite, disable_env_checker=True)
 
 
 def salida(mapa):

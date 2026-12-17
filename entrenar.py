@@ -16,14 +16,14 @@ from representaciones import filas_de, n_filas
 class Nivel:
     """Un nivel ya listo para jugar, con su mapa, su entorno y lo que hace falta para medir en el."""
 
-    def __init__(self, nivel, representacion, semilla_mapa, semilla, mapa=None):
+    def __init__(self, nivel, representacion, semilla_mapa, semilla, mapa=None, limite=None):
         self.mapa = mapa if mapa is not None else mapa_de(nivel, semilla_mapa)
-        self.env = crear_entorno(self.mapa, nivel['success_rate'])
+        self.limite = limite if limite is not None else limite_pasos(self.mapa)
+        self.env = crear_entorno(self.mapa, nivel['success_rate'], self.limite)
         self.env.reset(seed=semilla)
         self.filas = filas_de(self.mapa, representacion)
         self.modelo = sacar_modelo(self.env)
         self.inicio = salida(self.mapa)
-        self.limite = limite_pasos(self.mapa)
         self.maximo = maximo_posible(self.modelo, self.inicio, self.limite)
 
     def medir(self, agente):
@@ -31,16 +31,18 @@ class Nivel:
         return prob_ganar(self.modelo, agente.politica(self.filas), self.inicio, self.limite)
 
 
-def entrenar(niveles, forma, semilla, semilla_mapa=None, guardar_tabla=False, **cambios):
+def entrenar(niveles, forma, semilla, semilla_mapa=None, guardar_tabla=False, limite=None, **cambios):
     """Entrena una vez. Los niveles van del mas facil al jefe final, y lo que se pase de mas sustituye a lo de
-    config.AJUSTES solo en este entrenamiento."""
+    config.AJUSTES solo en este entrenamiento.
+
+    Con limite todas las partidas se cortan en esos pasos, y si no cada mapa tiene el suyo (limite_pasos)."""
     ajustes = {**config.AJUSTES, **cambios}
     representacion = ajustes['representacion']
     if semilla_mapa is None:
         semilla_mapa = semilla
     # todos los niveles salen del mapa del jefe final, y son los mismos en todas las formas de entrenar
     mapas = mapas_de(niveles, semilla_mapa)
-    montados = [Nivel(n, representacion, semilla_mapa, semilla + i, mapa=m)
+    montados = [Nivel(n, representacion, semilla_mapa, semilla + i, mapa=m, limite=limite)
                 for i, (n, m) in enumerate(zip(niveles, mapas))]
     jefe = len(montados) - 1
     final = montados[jefe]

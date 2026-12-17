@@ -91,6 +91,17 @@ VALORES_E5 = {
     'umbral_subir': [0.5, 0.65, 0.8, 0.95],
 }
 
+# ---- E7: una dificultad cada vez, las otras tres se quedan como en el base ----
+BASE_E7 = {'lado': 9, 'agujeros': 0.1, 'distancia': 8, 'success_rate': 1.0}
+VALORES_E7 = {
+    'lado': [5, 6, 7, 8, 9, 10, 12],
+    'agujeros': [0.0, 0.05, 0.1, 0.15, 0.2, 0.25],
+    'success_rate': [1.0, 0.9, 0.8, 2 / 3, 0.5, 1 / 3],
+    'distancia': [4, 6, 8, 10, 12, 14, 16],
+}
+EVALUAR_E7 = 100           # como en E0, que hay mapas que se aprenden en unos cientos de pasos
+LIMITE_E7 = 243            # el de un 9x9 para todos, que si no al crecer el mapa tambien se alargan las partidas
+
 # ---- formula de dificultad (E0) ----
 # constante, lado, agujeros, resbalon y distancia, para el log10 de los pasos sin curriculum
 FORMULA = [1.2859, 0.0612, 4.5697, 2.036, 0.1145]

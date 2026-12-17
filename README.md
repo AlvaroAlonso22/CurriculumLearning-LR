@@ -32,6 +32,7 @@ Los cuadernos están en `cuadernos/` y se ejecutan desde ahí, porque importan l
 | `E4_barrido` | Sin curriculum contra curriculum estático con jefes finales cada vez más difíciles | hecho |
 | `E5_sensibilidad` | Mueve los ajustes de uno en uno | hecho |
 | `E6_orden` | Los agujeros antes que el resbalón y al revés | hecho |
+| `E7_componentes` | Extra: cambia una sola dificultad cada vez, sin curriculum | hecho |
 
 El orden es E0, E1 y E2, y con lo que sale de cada uno se rellena `config.py`. E3, E4, E5 y E6 usan esos valores, y da igual en qué orden se lancen. No hay que lanzarlos antes de que `config.py` esté relleno, porque los resultados no valdrían.
 
