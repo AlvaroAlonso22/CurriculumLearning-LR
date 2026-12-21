@@ -4,11 +4,9 @@ Proyecto de Aprendizaje por Refuerzo (Máster en IA Aplicada, UC3M, curso 2026/2
 
 Entrenamos un agente de Q-learning con tabla en mapas de Frozen Lake cada vez más difíciles y miramos si compensa frente a entrenarlo solo en el difícil, contando también los pasos que gasta en los fáciles.
 
-Qué queremos saber, quién hace qué y las fechas están en `PLAN.md`.
-
 ## Cómo está
 
-El código común está hecho y probado. E0, E1 y E2 están hechos y `config.py` está relleno con lo que ha salido. Solo los ajustes de las estrategias (partidas por nivel, umbral para subir y los de Teacher-Student) están puestos a ojo, y E5 ha visto que las partidas por nivel y el umbral para subir no cambian el resultado. E3, E4, E5 y E6 están hechos.
+El código común está hecho y probado. E0, E1 y E2 están hechos y `config.py` está relleno con lo que ha salido. Solo los ajustes de las estrategias (partidas por nivel, umbral para subir y los de Teacher-Student) están puestos a ojo, y E5 ha visto que las partidas por nivel y el umbral para subir no cambian el resultado. E3, E4, E5, E6 y el experimento extra E7 están hechos.
 
 ## Instalar y abrir
 
