@@ -36,7 +36,7 @@ El orden es E0, E1 y E2, y con lo que sale de cada uno se rellena `config.py`. E
 
 Si los csv de E0, E1 o E2 ya están en `resultados/`, el cuaderno los carga y no vuelve a entrenar. Para repetirlo hay que borrarlos, por ejemplo si cambia algo de `config.py`.
 
-E3, E4, E5 y E6 tienen los imports y una celda con lo que hay que mirar, que se borra cuando el cuaderno esté hecho. Para ver cómo se lanza algo, se guarda y se dibuja, sirve de ejemplo E2.
+Para ver cómo se lanza algo, se guarda y se dibuja, sirve de ejemplo E2.
 
 ## Palabras que salen todo el rato
 
